@@ -1,3 +1,7 @@
 linux
 git
 ansible
+
+k8s
+jenkins
+docker
