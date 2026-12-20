@@ -1,7 +1,0 @@
-linux
-aws
-docker
-ansible
-jenkins
-eof
-k8s
