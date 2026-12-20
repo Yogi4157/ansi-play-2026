@@ -1,0 +1,14 @@
+---
+- name : play to work with lineinfile module.
+  hosts: web 
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+   - name: Task to edit /etc/selinux/config file to disable selinux
+     ansible.builtin.lineinfile:
+      path: /etc/selinux/config
+      regexp: ^SELINUX=
+      line: "SELINUX=disabled"
+      backup: yes
+...

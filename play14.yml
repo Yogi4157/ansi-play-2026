@@ -1,0 +1,27 @@
+---
+- name: Demonstrate debug module with multiple variables
+  hosts: web
+  become: true
+  become_user: root
+  remote_user: ansible
+  vars:
+    class: Ansible
+    trainer: Sanjeevi
+    duration: 30 Days
+    topic: Automation
+    tool: playbooks
+    student: Yogesh
+  tasks:
+    - name: Display multiple variables
+      ansible.builtin.debug:
+        msg: "I am {{ student }}. I am attending {{ class }} class."
+    - name: Display trainer details
+      ansible.builtin.debug:
+        msg: "My trainer is {{ trainer }}."
+    - name: Display course details
+      ansible.builtin.debug:
+        msg: "The course duration is {{ duration }} and the topic is {{ topic }}."
+    - name: Display favourite tool
+      ansible.builtin.debug:
+        msg: "My favourite tool is {{ tool }}."
+...

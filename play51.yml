@@ -1,0 +1,15 @@
+---
+- name: check fs usage
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+  - name: check root filesystem usage
+    ansible.builtin.shell: |
+      df -h | awk '$NF=="/" {gsub(/%/,"",$5); print $5}'
+    register: out
+
+  - name: Display the usage
+    ansible.builtin.debug:
+      msg: "Root filesystem usage is: {{ out.stdout }}%"
+...

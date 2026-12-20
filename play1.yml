@@ -1,0 +1,15 @@
+---
+- name: My First Playbook
+  hosts: sap:all
+  become: true
+  gather_facts: false
+  become_user: root
+  tasks:
+   - name: Create User
+     user:
+       name: BackEndTeam
+       password: $6$PHdDomkZ58M6DvtH$2mR6snO/hKNV/StMcSI1LlF18j3YmGiDdwKF48KDZbaa6jaLHHChWORqEwlSOW5nctaQeyH63l8Xu.UpvGeSG0
+       comment: "This is service account for sap Admin"
+      # state: present
+       state: present
+...

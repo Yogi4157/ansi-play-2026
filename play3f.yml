@@ -1,0 +1,29 @@
+---
+- name: Create file, directory, hard link and soft link
+  hosts: web
+  become: true
+  remote_user: ansible
+  become_user: root
+  gather_facts: false
+  tasks:
+    - name: Create a file
+      file:
+        path: /tmp/yogiansi-file.txt
+        state: touch
+        mode: "0644"
+    - name: Create a directory
+      file:
+        path: /tmp/yogiansi-directory
+        state: directory
+        mode: "0755"
+    - name: Create hard link to /etc/passwd
+      file:
+        src: /etc/passwd
+        path: /tmp/yogiansi-passwd-hardlink
+        state: hard
+    - name: Create soft link to above directory
+      file:
+        src: /tmp/yogiansi-directory
+        path: /tmp/yogiansi-softlink
+        state: link
+...

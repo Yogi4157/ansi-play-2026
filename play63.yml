@@ -1,0 +1,17 @@
+---
+- name: Increase CPU load
+  hosts: leo
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Install stress-ng package
+      ansible.builtin.package:
+        name: stress-ng
+        state: absent
+
+    - name: Increase CPU load
+      ansible.builtin.command:
+        cmd: stress-ng --cpu 2 --timeout 60s
+      async: 65
+      poll: 0

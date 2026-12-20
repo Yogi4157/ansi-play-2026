@@ -1,0 +1,13 @@
+---
+- name: printing msg
+  hosts: all
+  gather_facts: false
+
+  tasks:
+  - name: printing msg
+    debug: 
+     msg: "I am from SAP or QA"
+    when: > 
+     'sap' in group_names
+     or 'qa' in group_names
+...

@@ -1,0 +1,31 @@
+---
+- name: Create a user with Ansible Vault password
+  hosts: pop
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - passwd.yml
+
+  tasks:
+
+    - name: Create user with secure password
+      ansible.builtin.user:
+        name: "{{ username }}"
+        password: "{{ user_password | password_hash('sha512', password_salt) }}"
+        state: present
+        create_home: true
+        shell: /bin/bash
+        update_password: on_create
+        password_lock: false
+        expires: -1
+
+    - name: Verify user exists
+      ansible.builtin.command:
+        cmd: "id {{ username }}"
+      register: user_check
+      changed_when: false
+
+    - name: Display user information
+      ansible.builtin.debug:
+        var: user_check.stdout

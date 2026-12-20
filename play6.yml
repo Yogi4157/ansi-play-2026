@@ -1,0 +1,17 @@
+---
+- name: Create a file with content using lineinfile
+  hosts: web
+  become: true
+  remote_user: ansible
+  become_user: root 
+  gather_facts: false
+
+  tasks:
+
+    - name: Create a file and add content
+      ansible.builtin.lineinfile:
+        path: /tmp/ansible-demo.txt
+        line: "Hello Ansible"
+        create: true
+        state: present
+...

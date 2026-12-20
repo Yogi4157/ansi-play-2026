@@ -1,0 +1,12 @@
+---
+- name: Execute uptime command and display output
+  hosts: [sindhu, yuva]
+  gather_facts: false
+  tasks:
+    - name: Execute uptime command
+      command: uptime
+      register: uptime_output
+    - name: Display uptime output
+      debug:
+        msg: "{{ uptime_output.stdout }}"
+...

@@ -1,0 +1,48 @@
+---
+- name: Configure NFS Server
+  hosts: nfs_server
+  become: true
+
+  vars_files:
+    - /home/ansible/playbooks/vars/nfs_share.yml
+
+  vars:
+    pkg: nfs-utils
+    service1: nfs
+    service2: mountd
+    service3: rpc-bind
+
+  tasks:
+
+    - name: Install NFS package on server
+      ansible.builtin.dnf:
+        name: "{{ pkg }}"
+        state: present
+
+    - name: Create export directory
+      ansible.builtin.file:
+        path: "{{ export_directory }}"
+        state: directory
+        mode: "0777"
+
+    - name: Configure NFS exports
+      ansible.builtin.lineinfile:
+        path: /etc/exports
+        line: "{{ export_directory }} {{ nfs_client }}(rw,sync,root_squash)"
+        create: true
+
+    - name: Start and enable RPCBind
+      ansible.builtin.systemd_service:
+        name: rpcbind
+        state: started
+        enabled: true
+
+    - name: Start and enable NFS server
+      ansible.builtin.systemd_service:
+        name: nfs-server
+        state: started
+        enabled: true
+
+    - name: Export NFS directory
+      ansible.builtin.command: exportfs -rav
+      changed_when: true

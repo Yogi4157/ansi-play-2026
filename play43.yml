@@ -1,0 +1,14 @@
+---
+- name: App name is defined & undefined
+  hosts: [ 'prod', 'web' ]
+  gather_facts: false
+
+  tasks:
+  - name: App name is defined
+    debug:
+     msg: "App name is defined"
+    when: app_name is defined
+  - name: App name is undefined
+    debug:
+     msg: "App name is undefined"
+    when: app_name is undefined

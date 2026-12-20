@@ -1,0 +1,20 @@
+---
+- name: Demonstrate set_fact
+  hosts: [ yuva, sindhu ]
+  connection: local
+  gather_facts: false
+
+  tasks:
+  - name: Define a variable dynamically
+    ansible.builtin.set_fact:
+      username: ansisync
+      department: Cloud
+      environ: prod
+ 
+  - name: Display set facts
+    ansible.builtin.debug:
+      msg:
+        - "User Name: {{ username }}"
+        - "Dept: {{ department }}"
+        - "Env: {{ environ }}"
+...

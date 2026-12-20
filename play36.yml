@@ -1,0 +1,10 @@
+---
+- name: when demo1
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Execute Production task
+      ansible.builtin.debug:
+        msg: "Server is atleast 3GB of RAM"
+      when: ansible_facts['memtotal_mb'] >= 3072

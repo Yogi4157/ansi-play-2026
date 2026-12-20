@@ -1,0 +1,26 @@
+---
+- name: Create LVs
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  vars:
+    logical_volumes:
+      - name: lv_app
+        size: 1G
+
+      - name: lv_backup
+        size: 2G
+
+      - name: lv_logs
+        size: 512M
+
+  tasks:
+    - name: Create logical volumes
+      community.general.lvol:
+        vg: ansivg
+        lv: "{{ item.name }}"
+        size: "{{ item.size }}"
+        state: present
+      loop: "{{ logical_volumes }}"
+...

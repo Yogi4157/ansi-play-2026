@@ -1,0 +1,11 @@
+---
+- name: demonstrate group vars
+  hosts: [ yuva, sindhu ]
+  become: true
+  gather_facts: false
+  tasks:
+  - name: print variables
+    debug:
+     msg:
+      - "Username is uname: {{uname}}"
+...

@@ -1,0 +1,30 @@
+#When Construct syntax as below
+# - name: Task
+#   ansible.builtin.debug:
+#     msg: "Condition is true"
+#   when: <condition>
+
+#If the condition evaluates to:
+# true: The task executes
+# false: The task is skipped
+
+#Example below:
+#Execute the task based on the environment
+---
+- name: Demonstrate when
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    env: production
+
+  tasks:
+    - name: Execute Production task
+      ansible.builtin.debug:
+        msg: "This is a production environment"
+      when: env == "production"
+
+    - name: Execute Non-Production task
+      ansible.builtin.debug:
+        msg: "This is a Non-Production environment"
+      when: env == "non-production"

@@ -1,0 +1,5 @@
+---
+nfs_server: 192.168.1.35
+nfs_client: 192.168.1.36
+export_directory: /export
+mount_point: /clientmnt

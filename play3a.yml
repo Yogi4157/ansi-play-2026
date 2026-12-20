@@ -1,0 +1,17 @@
+---
+- name: Copy a file to the remote server with some content
+  hosts: [yuva, nanda]
+  gather_facts: false
+  remote_user: ansible
+  become: true
+  become_user: root
+
+  tasks:
+    - name: Create a file with content
+      copy:
+        dest: /home/ansible/ansi.txt
+        content: "Hi there... this content is written from ansible node"
+        owner: root
+        group: root
+        mode: '0644'
+...

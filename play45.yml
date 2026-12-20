@@ -1,0 +1,14 @@
+---
+- name: ansible 
+  hosts: web
+  gather_facts: false
+
+  tasks:
+  - name: check if sshd is active
+    ansible.builtin.command: systemctl is-active sshd
+    register: out
+
+  - name: print the registered variable
+    ansible.builtin.debug:
+      var: out
+...

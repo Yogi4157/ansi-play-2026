@@ -1,0 +1,28 @@
+---
+- name: Create user and manage supplementary groups
+  hosts: web
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create user aiadm
+      user:
+        name: aiadm
+        state: present
+        create_home: true
+    - name: Create supplementary group dozers
+      group:
+        name: dozers
+        state: present
+    - name: Create supplementary group Developers
+      group:
+        name: Developers
+        state: present
+    - name: Add aiadm to supplementary groups
+      user:
+        name: aiadm
+        groups:
+          - dozers
+          - Developers
+        append: true
+...

@@ -1,0 +1,19 @@
+---
+- name: play to copy a file in the remote server with some content
+  hosts: [yuva, nanda]
+  become: true
+  remote_user: ansible
+  become_user: root
+  gather_facts: false
+  tasks:
+    - name: create backup directroy
+      file:
+        path: /home/ansible/yogesh-src
+        state: directory
+    - name: Create a file with content
+      copy:
+        src: /home/ansible/ansi.txt
+        dest: /home/ansible/yogesh-src/ansi.txt
+        remote_src: yes
+        backup: yes
+...

@@ -1,0 +1,19 @@
+---
+- name: Read variables from the keyboard 
+  hosts: web
+  gather_facts: false
+  vars_prompt:
+    - name: uname
+      prompt: "Enter your username"
+      private: false
+    
+    - name: upass
+      prompt: "Enter your password"
+      private: true
+  tasks:
+  - name: Print variables
+    ansible.builtin.debug:
+      msg:
+        - "Value of uname is {{ uname }}"
+        - "Value of upass is {{ upass }}"
+...

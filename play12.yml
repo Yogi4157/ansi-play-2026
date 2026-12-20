@@ -1,0 +1,19 @@
+---
+- name: Demonstrte lineinfile module
+  hosts: prod 
+  become: true
+  become_user: root
+  remote_user: ansible
+  vars:
+   class: Ansible 
+  tasks:
+    - name:
+      ansible.builtin.debug:
+        msg: " I am attending {{class}} class"
+        #msg: {{class}} is my favourite #this will not work . because not embedded in the double quote. 
+        msg: "{{class}} is my favourite" # this works 
+        msg: my favourite is {{class}} # this doesnt work 
+        msg: "my favourite is {{class}}"
+        msg: The class {{class}} is my favourite has the variable is in between the text . this is allowed 
+...
+

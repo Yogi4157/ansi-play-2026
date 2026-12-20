@@ -1,0 +1,50 @@
+---
+- name: Install packages on remote server
+  hosts: web
+  become: true
+  gather_facts: false
+
+  vars:
+    pkgs:
+      - httpd
+      - firewalld
+
+    web_service: httpd
+    firewall_service: firewalld
+
+    index: /var/www/html/index.html
+    srcfile: /home/ansible/index.html
+
+  tasks:
+
+    - name: Task to install packages
+      ansible.builtin.dnf:
+        name: "{{ pkgs }}"
+        state: present
+
+    - name: Copy index.html file to remote server
+      ansible.builtin.copy:
+        src: "{{ srcfile }}"
+        dest: "{{ index }}"
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Start Apache service
+      ansible.builtin.systemd_service:
+        name: "{{ web_service }}"
+        state: started
+        enabled: true
+
+    - name: Start firewalld service
+      ansible.builtin.systemd_service:
+        name: "{{ firewall_service }}"
+        state: started
+        enabled: true
+
+    - name: Allow HTTP service through firewall
+      ansible.posix.firewalld:
+        service: http
+        permanent: true
+        immediate: true
+        state: enabled

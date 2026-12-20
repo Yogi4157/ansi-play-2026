@@ -1,0 +1,24 @@
+---
+- name: check variable type
+  hosts: ['prod', 'qa']
+  gather_facts: false
+
+  tasks:
+  - name: check if app_name is a string
+    ansible.builtin.debug:
+      msg: App name is defined and its a string
+    when: >
+      app_name is defined
+      and app_name is string
+
+  - name: check if app_name is a number
+    ansible.builtin.debug:
+      msg: App name is defined and its a number
+    when: >
+      app_name is defined
+      and app_name is number
+
+  - name: check if app_name is undefined
+    ansible.builtin.debug:
+      msg: App name is not defined
+    when: app_name is not defined

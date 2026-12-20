@@ -1,0 +1,156 @@
+---
+- name: Samba installation on server side
+  hosts: 192.168.1.35
+  connection: local 
+  gather_facts: false
+  become: true
+
+  vars_files:
+    - passwd.yml
+    - samba_vars.yml
+
+  tasks:
+
+    - name: Install SMB packages on server
+      ansible.builtin.dnf:
+        name: "{{ smbserver_pkg }}"
+        state: present
+
+    - name: Create a group
+      ansible.builtin.group:
+        name: "{{ group }}"
+        state: present
+
+    - name: Create SMB user
+      ansible.builtin.user:
+        name: "{{ username }}"
+        password: "{{ passwd | password_hash('sha512') }}"
+        groups: "{{ group }}"
+        append: true
+        state: present
+
+    - name: Configure Samba authentication
+      ansible.builtin.command:
+        cmd: "smbpasswd -a -s {{ username }}"
+        stdin: "{{ smb_passwd }}\n{{ smb_passwd }}\n"
+      no_log: true
+
+    - name: Create Samba share directory
+      ansible.builtin.file:
+        path: "{{ share_path }}"
+        state: directory
+        owner: "{{ username }}"
+        group: "{{ group }}"
+        mode: "0770"
+
+    - name: Configure Samba configuration file
+      ansible.builtin.blockinfile:
+        path: /etc/samba/smb.conf
+        block: |
+          [{{ share_name }}]
+              path = {{ share_path }}
+              browseable = yes
+              writable = yes
+              read only = no
+              valid users = {{ username }}
+              create mask = 0660
+              directory mask = 0770
+
+    - name: Allow Samba through firewalld
+      ansible.posix.firewalld:
+        service: samba
+        state: enabled
+        permanent: true
+        immediate: true
+
+    - name: Validate Samba configuration
+      ansible.builtin.command:
+        cmd: testparm -s
+      changed_when: false
+
+    - name: Start and enable SMB service
+      ansible.builtin.systemd_service:
+        name: smb
+        state: restarted
+        enabled: true
+
+
+- name: Installing on client side
+  hosts: 192.168.1.37
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - passwd.yml
+    - samba_vars.yml
+
+  tasks:
+
+    - name: Install packages on client
+      ansible.builtin.dnf:
+        name: "{{ smbclient_pkg }}"
+        state: present
+
+    - name: Create client group
+      ansible.builtin.group:
+        name: "{{ group }}"
+        gid: 1529
+        state: present
+
+    - name: Create SMB mount point
+      ansible.builtin.file:
+        path: "{{ mount_point }}"
+        state: directory
+        mode: "0770"
+
+    - name: Create SMB user on client
+      ansible.builtin.user:
+        name: "{{ username }}"
+        password: "{{ passwd | password_hash('sha512') }}"
+        uid: 1525
+        group: "{{ group }}"
+        state: present
+
+    - name: Create Samba credentials file
+      ansible.builtin.copy:
+        dest: /root/.smbcredentials
+        content: |
+          username={{ username }}
+          password={{ smb_passwd }}
+        owner: root
+        group: root
+        mode: "0600"
+      no_log: true
+
+    - name: Mount Samba share
+      ansible.builtin.mount:
+        path: "{{ mount_point }}"
+        src: "//{{ smbserver }}/{{ share_name }}"
+        fstype: cifs
+        opts: "credentials=/root/.smbcredentials,uid=1525,gid=1529,file_mode=0660,dir_mode=0770,_netdev"
+        state: mounted
+
+
+- name: Creating file inside smbreciever
+  hosts: 192.168.1.37
+  become: true
+  gather_facts: false
+
+  vars_files:
+    - samba_vars.yml
+
+  tasks:
+
+    - name: Create sample directory
+      ansible.builtin.file:
+        path: "{{ mount_point }}/sample"
+        state: directory
+        mode: "0770"
+
+    - name: Create sample file
+      ansible.builtin.file:
+        path: "{{ mount_point }}/sample/sample.txt"
+        state: touch
+        mode: "0660"
+
+...
