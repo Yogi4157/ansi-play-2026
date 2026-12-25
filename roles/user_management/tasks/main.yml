@@ -4,7 +4,7 @@
 - name: creating group
   ansible.builtin.group:
    name: "{{item.groups}}"
-   state: absent 
+   state: present 
   loop: "{{users}}"
 
 - name: create user

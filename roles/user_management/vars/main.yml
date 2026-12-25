@@ -2,7 +2,7 @@
 ---
 # vars file for roles/user_management
 users:
--  name: Beta 
-   groups: BetaTeam 
+-  name: Delta 
+   groups: DeltaTeam 
    shell: /bin/bash
    passwd: $6$KGKdMk4MS51dW1xV$g5OM1yBDbTySTne88lrwQaRPCd5YNd9NyRK7RgkhIReXRqHarjO.i/n3RY0umI4lyfJxBlCwC5zUY7JnmD6V3/ 
