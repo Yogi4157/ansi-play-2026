@@ -1,0 +1,52 @@
+[prod]
+yogesh       ansible_host=192.168.1.37 ansible_user=ansible
+nanda        ansible_host=192.168.1.41 ansible_user=ansible
+[web]
+keerthi     ansible_host=192.168.1.40 ansible_user=ansible
+sindhu      ansible_host=192.168.1.42 ansible_user=ansible
+[os]
+centos      ansible_host=192.168.1.47 ansible_user=ansible
+ubuntu      ansible_host=192.168.1.48 ansible_user=ansible
+
+[db]
+yuva
+[app]
+nanda
+[web:vars]
+uname=carl
+[db:vars]
+uname=mongo
+
+[prod:vars]
+ansible_python_interpreter=/usr/bin/python3.12
+
+[distributions]
+192.168.1.47 ansible_python_interpreter=/usr/bin/python3
+192.168.1.48 ansible_python_interpreter=/usr/bin/python3
+
+192.168.1.47 environ=production
+192.168.1.48 environ=develop
+
+[alpha]
+vamsi environ=production
+
+
+[db]
+yuva environ=testing
+nari environ=production
+
+[retro]
+yogesh environ=testing
+
+[leo]
+santosh
+
+[app]
+nanda ansible_python_interpreter=/opt/ansible-venv/bin/python3.12
+
+[os]
+192.168.1.47 
+192.168.1.48 
+
+[data]
+sindhu
