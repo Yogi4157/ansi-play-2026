@@ -1,8 +1,9 @@
 ---
 - name: service management
-  hosts: prod
+  hosts: web
   become: true
   
 
   roles:
    - user_management
+   - service_management
