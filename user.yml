@@ -1,0 +1,9 @@
+---
+- name: service management
+  hosts: web
+  become: true
+
+
+  roles:
+   - user_management
+

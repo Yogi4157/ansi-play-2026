@@ -1,0 +1,8 @@
+---
+- name: storage management
+  hosts: web
+  become: true
+
+
+  roles:
+   - lvm_management 
