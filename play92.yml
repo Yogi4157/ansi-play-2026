@@ -1,0 +1,15 @@
+---
+- name: Demonstrate find module
+  hosts: localhost
+  become: true
+
+  tasks:
+  - name: Demonstrate Include tasks
+    include_vars: vars/f_vars.yml
+
+  - name: Search for files
+    include_tasks: tasks/find_s.yml
+
+  - name: Print the output
+    include_tasks: tasks/cr_file.yml
+...

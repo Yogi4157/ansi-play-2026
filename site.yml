@@ -1,0 +1,8 @@
+---
+- name: service management
+  hosts: prod
+  become: true
+  
+
+  roles:
+   - user_management

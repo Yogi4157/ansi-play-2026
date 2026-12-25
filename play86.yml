@@ -1,0 +1,13 @@
+---
+- name: Play to demonstrate when condition
+  hosts: localhost
+  vars:
+   allow: true
+  tasks:
+   - name: print you are true
+     debug:
+      msg: You are true
+     #when: "{{allow}}"
+     when: allow
+
+...

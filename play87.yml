@@ -1,0 +1,23 @@
+---
+- name: play to Demonstrate stat module
+  hosts: web
+  become: true
+  vars:
+   fname: /etc/passwd1
+
+  tasks:
+  - name: work with stat module
+    stat:
+     path: "{{ fname }}"
+    register: out
+  
+  - name: Display the stat content
+    debug:
+     msg: "File {{ fname }} Exits"
+    when: out.stat.exits
+
+  - name: Display the stat content
+    debug:
+     msg: "File {{ fname }} DOES NOT Exits"
+    when: not out.stat.exits
+...

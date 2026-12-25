@@ -1,0 +1,17 @@
+---
+- name: Demonstarte when condition
+  hosts: os
+  become: true
+  remote_user: ansible
+  tasks:
+  - name: Task to install package
+    yum:
+     name: httpd
+     state: latest
+    when: ansible_facts['os_family'] == "RedHat" or ansible_facts['os_family'] == "CentOS"
+  - name: Task to install package
+    apt:
+     name: apache2
+     state: latest
+    when: ansible_facts['os_family'] == "Debian" or ansible_facts['os_family'] == "Ubuntu"
+...
