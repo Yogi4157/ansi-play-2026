@@ -1,24 +1,8 @@
 ---
-- name: Configure Nginx web service
-  hosts: all
+- hosts: all
+  gather_facts: false
   become: true
-
   tasks:
-    - name: Install nginx package
-      ansible.builtin.package:
-        name: nginx
-        state: present
-
-    - name: Deploy lab status page
-      ansible.builtin.copy:
-        dest: /usr/share/nginx/html/index.html
-        mode: "0644"
-        content: |
-          <h1>AWX Lab Node: {{ inventory_hostname }}</h1>
-          <p>Status: OK</p>
-
-    - name: Ensure nginx is started and enabled
-      ansible.builtin.service:
-        name: nginx
-        state: started
-        enabled: true
+    - name: Print message
+      ansible.builtin.debug:
+        msg: "Hello from nginx"
