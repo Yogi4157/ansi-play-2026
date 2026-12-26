@@ -1,0 +1,10 @@
+---
+- name: Echo message
+  hosts: all
+  gather_facts: false
+  become: false
+
+  tasks:
+    - name: Echo a message
+      ansible.builtin.debug:
+        msg: "Hello from Ansible"
