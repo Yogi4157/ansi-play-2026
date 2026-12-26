@@ -1,0 +1,9 @@
+---
+- name: Verify connectivity across lab hosts
+  hosts: all
+  gather_facts: false
+  become: false
+
+  tasks:
+    - name: Test SSH and Python reachability
+      ansible.builtin.ping:

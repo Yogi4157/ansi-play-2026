@@ -1,0 +1,23 @@
+---
+- name: Collect baseline host metadata
+  hosts: all
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Display distribution, kernel, and memory summary
+      ansible.builtin.debug:
+        msg:
+          - "Host: {{ inventory_hostname }}"
+          - "OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+          - "Kernel: {{ ansible_kernel }}"
+          - "RAM (MB): {{ ansible_memtotal_mb }}"
+
+    - name: Check root filesystem free space
+      ansible.builtin.shell: df -h / | awk 'NR==2 {print $4 " free (" $5 " used)"}'
+      register: root_disk
+      changed_when: false
+
+    - name: Print root disk usage
+      ansible.builtin.debug:
+        var: root_disk.stdout
