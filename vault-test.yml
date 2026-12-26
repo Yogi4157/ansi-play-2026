@@ -3,6 +3,9 @@
   hosts: web
   gather_facts: false
 
+  vars_files:
+    - awx-vault/secrets.yml
+
   tasks:
     - name: Display database username
       ansible.builtin.debug:
