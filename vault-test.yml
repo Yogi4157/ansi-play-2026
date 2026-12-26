@@ -1,6 +1,6 @@
 ---
 - name: Test AWX Vault
-  hosts: all
+  hosts: web
   gather_facts: false
 
   tasks:
